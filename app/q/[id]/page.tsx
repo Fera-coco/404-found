@@ -35,12 +35,12 @@ async function Thread({ params }: { params: Promise<{ id: string }> }) {
   const fullAnswers: Answer[] = (answers ?? []).map((a) => ({ ...a, pointIds: byAnswer.get(a.id) ?? [] }));
 
   return (
-    <>
+    <div className="narrow">
       <Link href={`/s/${t.section}`} className="back">
         <BackIcon size={20} /> {SECTIONS[t.section].name}
       </Link>
       <ThreadView thread={t} points={sortedPoints} answers={fullAnswers} />
-    </>
+    </div>
   );
 }
 

@@ -304,3 +304,45 @@ fieldset { border: 0; margin: 0; padding: 0; }
 
 .big-404 { font-family: "Space Grotesk", sans-serif; font-size: 88px; font-weight: 700; line-height: 1; margin: 40px 0 8px; letter-spacing: -3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+
+/* Desktop */
+.desk-links { display: none; }
+@media (min-width: 900px) {
+  .shell { max-width: 1120px; padding: 0 32px; }
+  .top-bar { padding: 20px 0; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .logo { font-size: 26px; }
+  .top-links { gap: 6px; }
+  .mobile-home { display: none; }
+  .desk-links { display: flex; align-items: center; gap: 4px; margin-right: 12px; }
+  .desk-link { padding: 8px 14px; border-radius: 999px; color: var(--muted) !important; font-weight: 600; font-size: 14.5px; }
+  .desk-link:hover { color: var(--ink) !important; background: var(--muted-bg); }
+  .desk-link.active { color: var(--ink) !important; background: var(--muted-bg); }
+  .bottom-nav { display: none; }
+  .content { padding: 24px 0 72px; }
+
+  .hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: end; padding: 24px 0 8px; }
+  .hero h1 { font-size: 56px; letter-spacing: -1.5px; margin-top: 0; }
+  .hero p { font-size: 18px; margin-bottom: 0; }
+  .search { height: 60px; }
+  .search input { font-size: 16px; }
+  .search button { height: 46px; padding: 0 22px; }
+
+  .section-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 40px; }
+  .section-card { padding: 20px; gap: 12px; }
+  .section-card strong { font-size: 18px; }
+  .section-card small { font-size: 13.5px; }
+  .h2 { font-size: 20px; margin-top: 44px; }
+
+  .page-head h1 { font-size: 40px; }
+  .page-head p { font-size: 16px; margin-bottom: 24px; }
+  .thread-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .thread-list li { display: flex; }
+  .thread-card { flex: 1; padding: 18px 18px 18px 20px; }
+  .btn-ghost { max-width: 360px; }
+
+  .narrow { max-width: 720px; margin: 0 auto; }
+  .narrow .btn-ghost { max-width: none; }
+  .thread-head h1 { font-size: 34px; }
+  .seg { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .empty { padding: 48px 12px; }
+}

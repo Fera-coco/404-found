@@ -21,12 +21,14 @@ export default function Home() {
   return (
     <>
       <section className="hero">
+        <div className="hero-text">
         <h1>
           You were lost.
           <br />
           Not anymore.
         </h1>
-        <p>Ask people who just did it. Get a checklist that works.</p>
+          <p>Ask people who just did it. Get a checklist that works.</p>
+        </div>
         <form action="/search" className="search" role="search">
           <SearchIcon size={20} />
           <label htmlFor="q" className="sr-only">

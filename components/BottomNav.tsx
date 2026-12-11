@@ -30,3 +30,23 @@ export function NavItems({ path }: { path: string }) {
     </nav>
   );
 }
+
+export function DeskNav() {
+  return <DeskItems path={usePathname() || "/"} />;
+}
+
+export function DeskItems({ path }: { path: string }) {
+  const items = [
+    { href: "/", label: "Home", active: path === "/" },
+    ...SECTION_IDS.map((id) => ({ href: `/s/${id}`, label: SECTIONS[id].name, active: path.startsWith(`/s/${id}`) })),
+  ];
+  return (
+    <>
+      {items.map((it) => (
+        <Link key={it.href} href={it.href} className={it.active ? "desk-link active" : "desk-link"} aria-current={it.active ? "page" : undefined}>
+          {it.label}
+        </Link>
+      ))}
+    </>
+  );
+}

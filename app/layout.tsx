@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import BottomNav, { NavItems } from "@/components/BottomNav";
+import BottomNav, { DeskItems, DeskNav, NavItems } from "@/components/BottomNav";
 import { PlusIcon } from "@/components/Icons";
 import "./globals.css";
 
@@ -31,7 +31,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               404 <span>Found</span>
             </Link>
             <nav className="top-links" aria-label="Site">
-              <Link href="/">Home</Link>
+              <Link href="/" className="mobile-home">Home</Link>
+              <span className="desk-links">
+                <Suspense fallback={<DeskItems path="" />}>
+                  <DeskNav />
+                </Suspense>
+              </span>
               <Link href="/ask" className="ask-btn">
                 <PlusIcon size={16} /> Ask
               </Link>
