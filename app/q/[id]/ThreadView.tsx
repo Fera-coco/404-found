@@ -52,7 +52,7 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
   const slug = thread.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
   const [stamping, setStamping] = useState(false);
   const allDone = points.length > 0 && doneCount === points.length;
-  const loadingText = allDone ? "200 OK. You did it." : doneCount === 0 ? "loading your life... 0%" : `loading your life... ${pct}%`;
+  const loadingText = allDone ? "200 OK. All sorted." : doneCount === 0 ? "Tick things off as you go" : `Getting there... ${pct}% sorted`;
 
   async function confirm() {
     if (isConfirmed || busy) return;
