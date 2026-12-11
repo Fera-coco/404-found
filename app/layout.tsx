@@ -13,10 +13,25 @@ import "@fontsource/jetbrains-mono/400.css";
 import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
 
+const description =
+  "Ask people who just did it. Get a checklist that works. Papers, fares, dev errors and creative questions, answered by real people.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://404-found-dusky.vercel.app"),
   title: "404 Found: you were lost, not anymore",
-  description:
-    "Ask people who just did it. Get a checklist that works. Papers, fares, dev errors and creative questions, answered by real people.",
+  description,
+  openGraph: {
+    title: "404 Found: you were lost, not anymore",
+    description,
+    siteName: "404 Found",
+    type: "website",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "404 Found: you were lost, not anymore",
+    description,
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#0E7C5A" };
