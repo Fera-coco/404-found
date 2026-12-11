@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import BottomNav, { DeskItems, DeskNav, NavItems } from "@/components/BottomNav";
 import { PlusIcon } from "@/components/Icons";
+import ThemePicker, { THEME_SCRIPT } from "@/components/ThemePicker";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
@@ -18,35 +19,43 @@ export const metadata: Metadata = {
     "Ask people who just did it. Get a checklist that works. Papers, fares, dev errors and creative questions, answered by real people.",
 };
 
-export const viewport: Viewport = { themeColor: "#F3EFE6" };
+export const viewport: Viewport = { themeColor: "#0E7C5A" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
-        <div className="shell">
-          <header className="top-bar">
+        <header className="top">
+          <div className="top-inner">
             <Link href="/" className="logo" aria-label="404 Found home">
               <span className="logo-code">404</span>
-              <span className="logo-word"><s>not</s>found</span>
+              <span className="logo-word">
+                <s>not</s>found
+              </span>
             </Link>
             <nav className="top-links" aria-label="Site">
-              <Link href="/" className="mobile-home">Home</Link>
+              <Link href="/" className="mobile-home">
+                Home
+              </Link>
               <span className="desk-links">
                 <Suspense fallback={<DeskItems path="" />}>
                   <DeskNav />
                 </Suspense>
               </span>
-              <Link href="/ask" className="ask-btn">
+              <ThemePicker />
+              <Link href="/ask" className="glow-btn ask-btn">
                 <PlusIcon size={16} /> Ask
               </Link>
             </nav>
-          </header>
-          <main className="content">{children}</main>
-          <Suspense fallback={<NavItems path="" />}>
-            <BottomNav />
-          </Suspense>
-        </div>
+          </div>
+        </header>
+        <main>{children}</main>
+        <Suspense fallback={<NavItems path="" />}>
+          <BottomNav />
+        </Suspense>
       </body>
     </html>
   );

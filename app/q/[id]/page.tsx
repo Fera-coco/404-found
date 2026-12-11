@@ -1,9 +1,7 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { supabase, type Answer, type Point, type ThreadCard } from "@/lib/supabase";
-import { SECTIONS } from "@/lib/sections";
-import { BackIcon } from "@/components/Icons";
+import Footer from "@/components/Footer";
 import ListSkeleton from "@/components/Skeleton";
 import ThreadView from "./ThreadView";
 
@@ -35,18 +33,18 @@ async function Thread({ params }: { params: Promise<{ id: string }> }) {
   const fullAnswers: Answer[] = (answers ?? []).map((a) => ({ ...a, pointIds: byAnswer.get(a.id) ?? [] }));
 
   return (
-    <div className="narrow">
-      <Link href={`/s/${t.section}`} className="back">
-        <BackIcon size={20} /> {SECTIONS[t.section].name}
-      </Link>
+    <>
       <ThreadView thread={t} points={sortedPoints} answers={fullAnswers} />
-    </div>
+      <div className="wrap">
+        <Footer />
+      </div>
+    </>
   );
 }
 
 export default function ThreadPage({ params }: { params: Promise<{ id: string }> }) {
   return (
-    <Suspense fallback={<ListSkeleton rows={4} />}>
+    <Suspense fallback={<div className="wrap" style={{ paddingTop: 24 }}><ListSkeleton rows={4} /></div>}>
       <Thread params={params} />
     </Suspense>
   );

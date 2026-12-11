@@ -4,7 +4,9 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { supabase, type Answer, type Point, type ThreadCard } from "@/lib/supabase";
 import { SECTIONS, timeAgo } from "@/lib/sections";
-import { CheckIcon, PinIcon, UpIcon } from "@/components/Icons";
+import Link from "next/link";
+import { BackIcon, CheckIcon, PinIcon, UpIcon } from "@/components/Icons";
+import { IdCard, Pin } from "@/components/Art";
 
 function useLocalSet(key: string) {
   const [set, setSet] = useState<Set<string>>(new Set());
@@ -75,19 +77,27 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
 
   return (
     <>
-      <div className="browser thread-head">
-        <div className="browser-bar">
-          <span className="dots" aria-hidden="true"><i /><i /><i /></span>
-          <span className="url">404found/{thread.section}/{slug}</span>
-        </div>
-        <div className="browser-body">
-          {found ? (
-            <span className="code-badge found">200 FOUND</span>
-          ) : (
-            <span className="code-badge look"><b>404</b> STILL LOOKING</span>
-          )}
-          <h1>{thread.title}</h1>
-          <span className="meta">
+      <section className="band q-band">
+        <div className="band-inner">
+          <div className="q-top">
+            <Link href={`/s/${thread.section}`} className="back">
+              <BackIcon size={20} /> {SECTIONS[thread.section].name}
+            </Link>
+            <span className="q-url">404found/{thread.section}/{slug}</span>
+          </div>
+          <div className="q-art" aria-hidden="true">
+            <IdCard style={{ right: 0, top: 0, width: "100%", transform: "rotate(10deg)" }} />
+            <Pin style={{ left: "-6%", top: "52%", width: "36%" }} />
+          </div>
+          <div style={{ marginTop: 16 }}>
+            {found ? (
+              <span className="badge badge-found">200 FOUND</span>
+            ) : (
+              <span className="badge badge-look" style={{ background: "#fff" }}>404 STILL LOOKING</span>
+            )}
+          </div>
+          <h1 className="q-title">{thread.title}</h1>
+          <span className="q-meta">
             <PinIcon size={14} /> {thread.location}
             {" · "}
             {thread.last_confirmed_at
@@ -95,97 +105,111 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
               : `asked ${timeAgo(thread.created_at)} by ${thread.author}`}
           </span>
         </div>
-      </div>
+      </section>
 
-      <div className="tabs" role="tablist">
-        <button className="tab" role="tab" aria-selected={tab === "list"} onClick={() => setTab("list")}>
-          Checklist
-        </button>
-        <button className="tab" role="tab" aria-selected={tab === "answers"} onClick={() => setTab("answers")}>
-          Answers ({answers.length})
-        </button>
-      </div>
+      <div className="q-card">
+        <div className="tabs" role="tablist">
+          <button className="tab" role="tab" aria-selected={tab === "list"} onClick={() => setTab("list")}>
+            Checklist
+          </button>
+          <button className="tab" role="tab" aria-selected={tab === "answers"} onClick={() => setTab("answers")}>
+            Answers ({answers.length})
+          </button>
+        </div>
 
-      {tab === "list" && (
-        <div role="tabpanel">
-          {points.length === 0 ? (
-            <div className="empty">
-              <div className="code">4<span>0</span>4</div>
-              <strong>Checklist not found. Yet.</strong>
-              It builds itself from answers. Be the one who turns this into a 200.
-              <div style={{ marginTop: 16 }}>
-                <button className="btn btn-lime" onClick={() => setTab("answers")}>
-                  I know this. Let me answer
-                </button>
-              </div>
-            </div>
-          ) : (
-            <>
-              <p className="searching" style={{ paddingTop: 0 }}>
-                {people > 0
-                  ? `// built from ${people} ${people === 1 ? "answer" : "answers"}. Most mentioned first.`
-                  : "// starter list. Add what worked for you."}
-              </p>
-              <div className="loading-row" aria-live="polite">
-                <span>{loadingText}</span>
-                <span>{doneCount}/{points.length}</span>
-              </div>
-              <div className={allDone ? "bar done" : "bar"}>
-                <div style={{ width: `${Math.max(pct, 2)}%` }} />
-              </div>
-              <div className="box">
-                {points.map((p, i) => (
-                  <button key={p.id} className="check-item" aria-pressed={checked.has(p.id)} onClick={() => toggleChecked(p.id)}>
-                    <span className="check-box">{checked.has(p.id) && <CheckIcon size={15} />}</span>
-                    <span className="check-text">
-                      <span>{p.text}</span>
-                      <span className={i === 0 && p.mentions > 1 ? "mentions hot" : "mentions"}>
-                        {p.mentions === 1 ? "x1 mention" : `x${p.mentions} people said this`}
-                      </span>
-                    </span>
+        {tab === "list" && (
+          <div role="tabpanel">
+            {points.length === 0 ? (
+              <div style={{ textAlign: "center", padding: "28px 8px 8px", color: "var(--muted)" }}>
+                <div className="empty-code" style={{ fontFamily: "var(--display)", fontSize: 56, fontWeight: 700, lineHeight: 1, color: "var(--p)" }}>404</div>
+                <strong style={{ display: "block", color: "var(--ink)", fontSize: 17, margin: "6px 0 4px" }}>Checklist not found. Yet.</strong>
+                It builds itself from answers. Be the one who turns this into a 200.
+                <div style={{ marginTop: 16 }}>
+                  <button className="btn btn-glow" onClick={() => setTab("answers")}>
+                    I know this. Let me answer
                   </button>
-                ))}
-              </div>
-              <div className="stack" style={{ marginTop: 14 }}>
-                <button className={isConfirmed ? "btn btn-done full" : "btn btn-dark full"} onClick={confirm} disabled={busy}>
-                  {isConfirmed ? "200 OK. You confirmed this list" : "I did it. Stamp it FOUND"}
-                </button>
-                <button className="btn btn-ghost" onClick={() => setTab("answers")}>
-                  Something missing? Add it
-                </button>
-              </div>
-            </>
-          )}
-        </div>
-      )}
-
-      {tab === "answers" && (
-        <div role="tabpanel" className="stack">
-          {answers.map((a) => (
-            <article key={a.id} className="answer">
-              <span className={a.is_starter ? "avatar starter" : "avatar"} aria-hidden="true">
-                {a.is_starter ? "4F" : initials(a.author)}
-              </span>
-              <div className="answer-body">
-                <div className="answer-who">
-                  {a.author}
-                  {a.is_starter && <em className="starter-tag">Starter</em>} <span>· {timeAgo(a.created_at)}</span>
                 </div>
-                {a.body && <p>{a.body}</p>}
-                {a.pointIds.length > 0 && (
-                  <div className="chips">
-                    {a.pointIds.map((pid) => pointText.get(pid) && <span key={pid} className="chip">{pointText.get(pid)}</span>)}
-                  </div>
-                )}
-                <button className="up" aria-pressed={upvoted.has(a.id)} onClick={() => upvote(a.id)}>
-                  <UpIcon size={14} /> {a.upvotes} found this useful
-                </button>
               </div>
-            </article>
-          ))}
-          <AnswerForm threadId={thread.id} points={points} onDone={() => { setTab("list"); router.refresh(); }} />
-        </div>
-      )}
+            ) : (
+              <>
+                <p className="note">
+                  {people > 0
+                    ? `Built from ${people} ${people === 1 ? "answer" : "answers"}. Most mentioned first.`
+                    : "Starter list. Add what worked for you."}
+                </p>
+                <div className="loading-row" aria-live="polite">
+                  <span>{loadingText}</span>
+                  <span>
+                    {doneCount}/{points.length}
+                  </span>
+                </div>
+                <div className={allDone ? "bar done" : "bar"}>
+                  <div style={{ width: `${Math.max(pct, 2)}%` }} />
+                </div>
+                <div className="checklist">
+                  {points.map((p, i) => (
+                    <button key={p.id} className="check-item" aria-pressed={checked.has(p.id)} onClick={() => toggleChecked(p.id)}>
+                      <span className="check-box">{checked.has(p.id) && <CheckIcon size={15} />}</span>
+                      <span className="check-text">
+                        <span>{p.text}</span>
+                        <span className={i === 0 && p.mentions > 1 ? "mentions hot" : "mentions"}>
+                          {p.mentions === 1 ? "x1 mention" : `x${p.mentions} people said this`}
+                        </span>
+                      </span>
+                    </button>
+                  ))}
+                </div>
+                <div className="after">
+                  <button className={isConfirmed ? "btn btn-done full" : "btn btn-glow full"} onClick={confirm} disabled={busy}>
+                    {isConfirmed ? "200 OK. You confirmed this list" : "I did it. Stamp it FOUND"}
+                  </button>
+                  <button className="btn btn-ghost" onClick={() => setTab("answers")}>
+                    Something missing? Add it
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {tab === "answers" && (
+          <div role="tabpanel" className="stack answers">
+            {answers.map((a) => (
+              <article key={a.id} className="answer">
+                <span className={a.is_starter ? "avatar starter" : "avatar"} aria-hidden="true">
+                  {a.is_starter ? "4F" : initials(a.author)}
+                </span>
+                <div className="answer-body">
+                  <div className="answer-who">
+                    {a.author}
+                    {a.is_starter && <em className="starter-tag">Starter</em>} <span>· {timeAgo(a.created_at)}</span>
+                  </div>
+                  {a.body && <p>{a.body}</p>}
+                  {a.pointIds.length > 0 && (
+                    <div className="chips">
+                      {a.pointIds.map((pid) => pointText.get(pid) && <span key={pid} className="chip">{pointText.get(pid)}</span>)}
+                    </div>
+                  )}
+                  <button className="up" aria-pressed={upvoted.has(a.id)} onClick={() => upvote(a.id)}>
+                    <UpIcon size={14} /> {a.upvotes} found this useful
+                  </button>
+                </div>
+              </article>
+            ))}
+            <AnswerForm threadId={thread.id} points={points} onDone={() => { setTab("list"); router.refresh(); }} />
+          </div>
+        )}
+      </div>
+
+      <div className="helper">
+        <svg width="44" height="44" viewBox="0 0 70 70" aria-hidden="true" style={{ flex: "none" }}>
+          <path d="M35 4v62M8 19l54 32M8 51l54-32" stroke="var(--yellow)" strokeWidth="10" strokeLinecap="round" />
+        </svg>
+        <p>
+          <b>Been here recently?</b>
+          Tell people what actually happened, so the list stays fresh.
+        </p>
+      </div>
 
       {stamping && (
         <div className="stamp-overlay" role="status">
@@ -248,8 +272,8 @@ function AnswerForm({ threadId, points, onDone }: { threadId: string; points: Po
   }
 
   return (
-    <form className="form form-card" style={{ marginTop: 6 }} onSubmit={submit}>
-      <h2 style={{ margin: 0, fontSize: 20 }}>Found it? Help the next person</h2>
+    <form className="form answer-form" onSubmit={submit}>
+      <h2 className="form-title">Found it? Help the next person</h2>
       {points.length > 0 && (
         <fieldset className="field">
           <legend>Tick what was true for you</legend>

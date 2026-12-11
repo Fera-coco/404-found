@@ -5,6 +5,7 @@ import { supabase, type ThreadCard } from "@/lib/supabase";
 import { SECTIONS, SECTION_IDS, isSection } from "@/lib/sections";
 import ThreadList from "@/components/ThreadList";
 import ListSkeleton from "@/components/Skeleton";
+import Footer from "@/components/Footer";
 import { PlusIcon } from "@/components/Icons";
 
 export function generateStaticParams() {
@@ -22,7 +23,7 @@ async function Threads({ section }: { section: string }) {
   if (!threads.length)
     return (
       <div className="empty">
-        <div className="code">4<span>0</span>4</div>
+        <div className="code">404</div>
         <strong>Questions not found. Yet.</strong>
         Be the first to ask here.
       </div>
@@ -36,20 +37,25 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   const s = SECTIONS[section];
   return (
     <>
-      <div className="page-head">
-        <span className="crumb">
-          <Link href="/">404found</Link>/{section}
-        </span>
-        <h1>{s.name}</h1>
-        <p>{s.blurb}</p>
-      </div>
-      <Suspense fallback={<ListSkeleton />}>
-        <Threads section={section} />
-      </Suspense>
-      <div style={{ marginTop: 18 }}>
-        <Link href={`/ask?section=${section}`} className="btn btn-ghost">
-          <PlusIcon size={18} /> Lost something here? Ask
-        </Link>
+      <section className="band">
+        <div className="band-inner">
+          <span className="crumb">
+            <Link href="/">404found</Link>/{section}
+          </span>
+          <h1 className="band-title">{s.name}</h1>
+          <p className="band-sub">{s.blurb}</p>
+        </div>
+      </section>
+      <div className="wrap" style={{ paddingTop: 24 }}>
+        <Suspense fallback={<ListSkeleton />}>
+          <Threads section={section} />
+        </Suspense>
+        <div style={{ marginTop: 18, maxWidth: 420 }}>
+          <Link href={`/ask?section=${section}`} className="btn btn-ghost">
+            <PlusIcon size={18} /> Lost something here? Ask
+          </Link>
+        </div>
+        <Footer />
       </div>
     </>
   );
