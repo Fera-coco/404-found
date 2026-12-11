@@ -1,69 +1,58 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { Suspense } from "react";
+import Link from "next/link";
+import { supabase, type ThreadCard } from "@/lib/supabase";
+import { SECTIONS, SECTION_IDS } from "@/lib/sections";
+import { SearchIcon, SectionIcon } from "@/components/Icons";
+import ThreadList from "@/components/ThreadList";
+import ListSkeleton from "@/components/Skeleton";
+
+async function Recent() {
+  const { data } = await supabase
+    .from("thread_cards")
+    .select("*")
+    .order("created_at", { ascending: false })
+    .limit(6);
+  const threads = (data ?? []) as ThreadCard[];
+  if (!threads.length) return <p className="empty">Nothing here yet. Ask the first question.</p>;
+  return <ThreadList threads={threads} showSection />;
+}
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <section className="hero">
+        <h1>
+          You were lost.
+          <br />
+          Not anymore.
+        </h1>
+        <p>Ask people who just did it. Get a checklist that works.</p>
+        <form action="/search" className="search" role="search">
+          <SearchIcon size={20} />
+          <label htmlFor="q" className="sr-only">
+            What are you trying to do?
+          </label>
+          <input id="q" name="q" placeholder="What are you trying to do?" autoComplete="off" />
+          <button type="submit">Find</button>
+        </form>
+      </section>
+
+      <div className="section-grid">
+        {SECTION_IDS.map((id) => (
+          <Link key={id} href={`/s/${id}`} className="section-card">
+            <span className="section-icon" style={{ background: SECTIONS[id].tint, color: SECTIONS[id].ink }}>
+              <SectionIcon id={id} size={20} />
+            </span>
+            <strong>{SECTIONS[id].name}</strong>
+            <small>{SECTIONS[id].short}</small>
+          </Link>
+        ))}
+      </div>
+
+      <h2 className="h2">Recently asked</h2>
+      <Suspense fallback={<ListSkeleton />}>
+        <Recent />
+      </Suspense>
+    </>
   );
 }
