@@ -9,7 +9,7 @@ export default function ThreadList({ threads }: { threads: ThreadCard[]; showSec
         const found = t.answer_count > 0;
         return (
           <li key={t.id}>
-            <Link href={`/q/${t.id}`} className="receipt">
+            <Link href={`/${t.section}/${t.slug}`} className="receipt">
               <span className="receipt-main">
                 {found ? <span className="badge badge-found">200 FOUND</span> : <span className="badge badge-look">404 STILL LOOKING</span>}
                 <span className="receipt-title">{t.title}</span>

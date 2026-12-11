@@ -17,6 +17,10 @@ export type ThreadCard = {
   last_confirmed_at: string | null;
   created_at: string;
   answer_count: number;
+  slug: string;
+  source_name: string | null;
+  source_url: string | null;
+  checked_at: string | null;
 };
 
 export type Point = { id: string; thread_id: string; text: string; mentions: number; created_at: string };

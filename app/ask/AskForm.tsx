@@ -48,7 +48,8 @@ export default function AskForm() {
       setErr("Couldn't post that. Check your connection and try again.");
       return;
     }
-    router.push(`/q/${data}`);
+    const { data: row } = await supabase.from("threads").select("slug").eq("id", data).maybeSingle();
+    router.push(row ? `/${section}/${row.slug}` : `/${section}`);
   }
 
   return (

@@ -49,7 +49,6 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
   const isConfirmed = confirmed.has(thread.id);
   const people = answers.filter((a) => !a.is_starter).length;
   const found = points.length > 0;
-  const slug = thread.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
   const [stamping, setStamping] = useState(false);
   const allDone = points.length > 0 && doneCount === points.length;
   const loadingText = allDone ? "200 OK. All sorted." : doneCount === 0 ? "Tick things off as you go" : `Getting there... ${pct}% sorted`;
@@ -80,10 +79,10 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
       <section className="band q-band">
         <div className="band-inner">
           <div className="q-top">
-            <Link href={`/s/${thread.section}`} className="back">
+            <Link href={`/${thread.section}`} className="back">
               <BackIcon size={20} /> {SECTIONS[thread.section].name}
             </Link>
-            <span className="q-url">404found/{thread.section}/{slug}</span>
+            <span className="q-url">404found/{thread.section}/{thread.slug}</span>
           </div>
           <div className="q-art" aria-hidden="true">
             <IdCard style={{ right: 0, top: 0, width: "100%", transform: "rotate(10deg)" }} />
@@ -159,6 +158,7 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
                     </button>
                   ))}
                 </div>
+                <SourceLine thread={thread} />
                 <div className="after">
                   <button className={isConfirmed ? "btn btn-done full" : "btn btn-glow full"} onClick={confirm} disabled={busy}>
                     {isConfirmed ? "200 OK. You confirmed this list" : "I did it. Stamp it FOUND"}
@@ -317,5 +317,25 @@ function AnswerForm({ threadId, points, onDone }: { threadId: string; points: Po
         {sending ? "Posting..." : "Post my answer"}
       </button>
     </form>
+  );
+}
+
+function SourceLine({ thread }: { thread: ThreadCard }) {
+  if (!thread.source_name) return null;
+  const checked = thread.checked_at
+    ? new Date(thread.checked_at + "T00:00:00Z").toLocaleDateString("en-GB", { month: "short", year: "numeric", timeZone: "UTC" })
+    : null;
+  return (
+    <p className="source-line">
+      Source:{" "}
+      {thread.source_url ? (
+        <a href={thread.source_url} target="_blank" rel="noopener noreferrer">
+          {thread.source_name}
+        </a>
+      ) : (
+        thread.source_name
+      )}
+      {checked ? `, checked ${checked}` : ""}. Rules and fees change, so confirm with them before you pay.
+    </p>
   );
 }
