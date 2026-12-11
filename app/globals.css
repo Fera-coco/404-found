@@ -82,7 +82,7 @@ h1, h2 { font-family: var(--display); }
 main { padding-bottom: 110px; }
 
 /* Coloured band */
-.band { background: var(--p); color: #fff; border-radius: 0 0 32px 32px; position: relative; overflow: hidden; transition: background 0.3s ease; }
+.band { background: var(--p); color: #fff; position: relative; overflow: hidden; transition: background 0.3s ease; }
 .band-inner { max-width: 1180px; margin: 0 auto; padding: 4px 20px 32px; position: relative; }
 .band h1 { color: #fff; }
 .band p { color: var(--on-p); }
@@ -93,11 +93,11 @@ main { padding-bottom: 110px; }
 .band-sub { margin: 0; font-size: 15.5px; max-width: 560px; }
 
 /* Home hero */
-.hero-stage { position: relative; height: 210px; }
+.hero-stage { position: relative; height: 220px; }
 .ice { background: linear-gradient(180deg, #fff 0%, var(--hl2) 70%, var(--hl3) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.giant { position: absolute; left: -4px; top: 0; font-family: var(--display); font-weight: 700; font-size: 150px; line-height: 1; letter-spacing: -8px; user-select: none; }
+.giant { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-family: var(--display); font-weight: 700; font-size: clamp(130px, 44vw, 190px); line-height: 1; letter-spacing: -0.05em; user-select: none; white-space: nowrap; }
 .oops { display: none; }
-.art { position: absolute; left: 70px; top: 54px; width: 170px; height: 150px; }
+.art { position: absolute; left: 50%; top: 40px; width: 190px; height: 165px; margin-left: -95px; }
 .art > * { position: absolute; }
 .hero-title { margin: 0 0 6px; font-size: 30px; line-height: 1.08; }
 .hero-p { margin: 0 0 18px; font-size: 15px; max-width: 520px; }
@@ -311,7 +311,6 @@ fieldset { border: 0; margin: 0; padding: 0; }
   .bottom-nav { display: none; }
   main { padding-bottom: 60px; }
 
-  .band { border-radius: 0 0 40px 40px; }
   .band-inner { padding: 8px 40px 56px; }
   .band-title { font-size: 64px; margin-top: 14px; }
   .band-sub { font-size: 17px; }
@@ -319,10 +318,10 @@ fieldset { border: 0; margin: 0; padding: 0; }
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 48px; padding-top: 12px; padding-bottom: 48px; }
   .hero-row { order: -1; }
   .hero-stage { height: 400px; }
-  .giant { font-size: 330px; letter-spacing: -18px; left: 0; top: 10px; }
+  .giant { font-size: 330px; letter-spacing: -18px; left: 0; top: 10px; transform: none; }
   .oops { display: block; position: absolute; right: 0; top: 0; margin: 0; max-width: 150px; font-size: 15px; line-height: 1.3; font-weight: 500; color: #fff; text-align: right; }
   .oops s { opacity: 0.75; text-decoration-color: var(--pin); text-decoration-thickness: 2px; }
-  .art { left: 120px; top: 110px; width: 380px; height: 290px; }
+  .art { left: 120px; top: 110px; width: 380px; height: 290px; margin-left: 0; }
   .hero-title { font-size: 56px; line-height: 1.02; margin-bottom: 14px; }
   .hero-p { font-size: 18px; margin: 0 0 26px; }
   .hero-row .search-pill { height: 64px; padding: 0 8px 0 22px; border-radius: 18px; }
