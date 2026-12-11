@@ -52,9 +52,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </span>
             </Link>
             <nav className="top-links" aria-label="Site">
-              <Link href="/" className="mobile-home">
-                Home
-              </Link>
               <span className="desk-links">
                 <Suspense fallback={<DeskItems path="" />}>
                   <DeskNav />

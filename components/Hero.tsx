@@ -15,18 +15,19 @@ function useTypewriter(enabled: boolean) {
   const [text, setText] = useState(EXAMPLES[0]);
   useEffect(() => {
     if (!enabled || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let i = 0, pos = EXAMPLES[0].length, deleting = true, wait = 18;
+    let i = 0, pos = EXAMPLES[0].length, wait = 30;
     const id = setInterval(() => {
       if (wait > 0) { wait--; return; }
-      if (deleting) {
-        pos--;
-        if (pos <= 0) { deleting = false; i = (i + 1) % EXAMPLES.length; }
+      if (pos >= EXAMPLES[i].length) {
+        // finished typing: hold, then jump straight to the next example's first word
+        i = (i + 1) % EXAMPLES.length;
+        pos = EXAMPLES[i].indexOf(" ") > 0 ? EXAMPLES[i].indexOf(" ") : 1;
       } else {
         pos++;
-        if (pos >= EXAMPLES[i].length) { deleting = true; wait = 22; }
+        if (pos >= EXAMPLES[i].length) wait = 30;
       }
-      setText(EXAMPLES[i].slice(0, Math.max(0, pos)));
-    }, 55);
+      setText(EXAMPLES[i].slice(0, pos));
+    }, 60);
     return () => clearInterval(id);
   }, [enabled]);
   return text;

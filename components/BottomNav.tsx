@@ -13,10 +13,10 @@ export function NavItems({ path }: { path: string }) {
   const items = [
     { href: "/", label: "Home", icon: <HomeIcon />, active: path === "/" },
     ...SECTION_IDS.map((id) => ({
-      href: `/s/${id}`,
+      href: `/${id}`,
       label: SECTIONS[id].name,
       icon: <SectionIcon id={id} />,
-      active: path.startsWith(`/s/${id}`),
+      active: path === `/${id}` || path.startsWith(`/${id}/`),
     })),
   ];
   return (
@@ -38,7 +38,7 @@ export function DeskNav() {
 export function DeskItems({ path }: { path: string }) {
   const items = [
     { href: "/", label: "Home", active: path === "/" },
-    ...SECTION_IDS.map((id) => ({ href: `/s/${id}`, label: SECTIONS[id].name, active: path.startsWith(`/s/${id}`) })),
+    ...SECTION_IDS.map((id) => ({ href: `/${id}`, label: SECTIONS[id].name, active: path === `/${id}` || path.startsWith(`/${id}/`) })),
   ];
   return (
     <>
