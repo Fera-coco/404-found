@@ -22,8 +22,9 @@ async function Threads({ section }: { section: string }) {
   if (!threads.length)
     return (
       <div className="empty">
-        <strong>Nothing asked here yet</strong>
-        Be the first to ask.
+        <div className="code">4<span>0</span>4</div>
+        <strong>Questions not found. Yet.</strong>
+        Be the first to ask here.
       </div>
     );
   return <ThreadList threads={threads} />;
@@ -36,15 +37,18 @@ export default async function SectionPage({ params }: { params: Promise<{ sectio
   return (
     <>
       <div className="page-head">
+        <span className="crumb">
+          <Link href="/">404found</Link>/{section}
+        </span>
         <h1>{s.name}</h1>
         <p>{s.blurb}</p>
       </div>
       <Suspense fallback={<ListSkeleton />}>
         <Threads section={section} />
       </Suspense>
-      <div style={{ marginTop: 12 }}>
+      <div style={{ marginTop: 18 }}>
         <Link href={`/ask?section=${section}`} className="btn btn-ghost">
-          <PlusIcon size={18} /> Ask a new question
+          <PlusIcon size={18} /> Lost something here? Ask
         </Link>
       </div>
     </>

@@ -3,6 +3,13 @@ import Link from "next/link";
 import { Suspense } from "react";
 import BottomNav, { DeskItems, DeskNav, NavItems } from "@/components/BottomNav";
 import { PlusIcon } from "@/components/Icons";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
+import "@fontsource/space-grotesk/500.css";
+import "@fontsource/space-grotesk/700.css";
+import "@fontsource/jetbrains-mono/400.css";
+import "@fontsource/jetbrains-mono/700.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,24 +18,17 @@ export const metadata: Metadata = {
     "Ask people who just did it. Get a checklist that works. Papers, fares, dev errors and creative questions, answered by real people.",
 };
 
-export const viewport: Viewport = { themeColor: "#F7F6F2" };
+export const viewport: Viewport = { themeColor: "#F3EFE6" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
-        />
-      </head>
       <body>
         <div className="shell">
           <header className="top-bar">
             <Link href="/" className="logo" aria-label="404 Found home">
-              404 <span>Found</span>
+              <span className="logo-code">404</span>
+              <span className="logo-word"><s>not</s>found</span>
             </Link>
             <nav className="top-links" aria-label="Site">
               <Link href="/" className="mobile-home">Home</Link>

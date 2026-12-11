@@ -46,6 +46,11 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
   const pct = points.length ? Math.round((doneCount / points.length) * 100) : 0;
   const isConfirmed = confirmed.has(thread.id);
   const people = answers.filter((a) => !a.is_starter).length;
+  const found = points.length > 0;
+  const slug = thread.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 48);
+  const [stamping, setStamping] = useState(false);
+  const allDone = points.length > 0 && doneCount === points.length;
+  const loadingText = allDone ? "200 OK. You did it." : doneCount === 0 ? "loading your life... 0%" : `loading your life... ${pct}%`;
 
   async function confirm() {
     if (isConfirmed || busy) return;
@@ -54,6 +59,8 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
     setBusy(false);
     if (!error) {
       toggleConfirmed(thread.id, true);
+      setStamping(true);
+      setTimeout(() => setStamping(false), 1800);
       router.refresh();
     }
   }
@@ -68,16 +75,26 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
 
   return (
     <>
-      <div className="thread-head">
-        <span className="eyebrow">{SECTIONS[thread.section].name}</span>
-        <h1>{thread.title}</h1>
-        <span className="meta">
-          <PinIcon size={14} /> {thread.location}
-          {" · "}
-          {thread.last_confirmed_at
-            ? `confirmed ${timeAgo(thread.last_confirmed_at)} by ${thread.confirm_count} ${thread.confirm_count === 1 ? "person" : "people"}`
-            : `asked ${timeAgo(thread.created_at)}`}
-        </span>
+      <div className="browser thread-head">
+        <div className="browser-bar">
+          <span className="dots" aria-hidden="true"><i /><i /><i /></span>
+          <span className="url">404found/{thread.section}/{slug}</span>
+        </div>
+        <div className="browser-body">
+          {found ? (
+            <span className="code-badge found">200 FOUND</span>
+          ) : (
+            <span className="code-badge look"><b>404</b> STILL LOOKING</span>
+          )}
+          <h1>{thread.title}</h1>
+          <span className="meta">
+            <PinIcon size={14} /> {thread.location}
+            {" · "}
+            {thread.last_confirmed_at
+              ? `confirmed ${timeAgo(thread.last_confirmed_at)} by ${thread.confirm_count} ${thread.confirm_count === 1 ? "person" : "people"}`
+              : `asked ${timeAgo(thread.created_at)} by ${thread.author}`}
+          </span>
+        </div>
       </div>
 
       <div className="tabs" role="tablist">
@@ -93,28 +110,28 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
         <div role="tabpanel">
           {points.length === 0 ? (
             <div className="empty">
-              <strong>No checklist yet</strong>
-              It builds itself from answers. Be the first to answer.
-              <div style={{ marginTop: 14 }}>
-                <button className="btn btn-dark" onClick={() => setTab("answers")}>
-                  Add an answer
+              <div className="code">4<span>0</span>4</div>
+              <strong>Checklist not found. Yet.</strong>
+              It builds itself from answers. Be the one who turns this into a 200.
+              <div style={{ marginTop: 16 }}>
+                <button className="btn btn-lime" onClick={() => setTab("answers")}>
+                  I know this. Let me answer
                 </button>
               </div>
             </div>
           ) : (
             <>
-              <div className="progress-row">
-                <span>
-                  {people > 0
-                    ? `Built from ${people} ${people === 1 ? "answer" : "answers"}`
-                    : "Starter list. Add what worked for you"}
-                </span>
-                <span>
-                  {doneCount} of {points.length} done
-                </span>
+              <p className="searching" style={{ paddingTop: 0 }}>
+                {people > 0
+                  ? `// built from ${people} ${people === 1 ? "answer" : "answers"}. Most mentioned first.`
+                  : "// starter list. Add what worked for you."}
+              </p>
+              <div className="loading-row" aria-live="polite">
+                <span>{loadingText}</span>
+                <span>{doneCount}/{points.length}</span>
               </div>
-              <div className="bar">
-                <div style={{ width: `${pct}%` }} />
+              <div className={allDone ? "bar done" : "bar"}>
+                <div style={{ width: `${Math.max(pct, 2)}%` }} />
               </div>
               <div className="box">
                 {points.map((p, i) => (
@@ -123,7 +140,7 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
                     <span className="check-text">
                       <span>{p.text}</span>
                       <span className={i === 0 && p.mentions > 1 ? "mentions hot" : "mentions"}>
-                        {p.mentions === 1 ? "Mentioned once" : `Mentioned by ${p.mentions} people`}
+                        {p.mentions === 1 ? "x1 mention" : `x${p.mentions} people said this`}
                       </span>
                     </span>
                   </button>
@@ -131,7 +148,7 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
               </div>
               <div className="stack" style={{ marginTop: 14 }}>
                 <button className={isConfirmed ? "btn btn-done full" : "btn btn-dark full"} onClick={confirm} disabled={busy}>
-                  {isConfirmed ? "Thanks. You confirmed this list" : "I did it. This list worked"}
+                  {isConfirmed ? "200 OK. You confirmed this list" : "I did it. Stamp it FOUND"}
                 </button>
                 <button className="btn btn-ghost" onClick={() => setTab("answers")}>
                   Something missing? Add it
@@ -146,7 +163,7 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
         <div role="tabpanel" className="stack">
           {answers.map((a) => (
             <article key={a.id} className="answer">
-              <span className="avatar" aria-hidden="true">
+              <span className={a.is_starter ? "avatar starter" : "avatar"} aria-hidden="true">
                 {a.is_starter ? "4F" : initials(a.author)}
               </span>
               <div className="answer-body">
@@ -167,6 +184,15 @@ export default function ThreadView({ thread, points, answers }: { thread: Thread
             </article>
           ))}
           <AnswerForm threadId={thread.id} points={points} onDone={() => { setTab("list"); router.refresh(); }} />
+        </div>
+      )}
+
+      {stamping && (
+        <div className="stamp-overlay" role="status">
+          <div className="big-stamp">
+            FOUND
+            <small>200 OK. Thanks for confirming</small>
+          </div>
         </div>
       )}
     </>
@@ -222,8 +248,8 @@ function AnswerForm({ threadId, points, onDone }: { threadId: string; points: Po
   }
 
   return (
-    <form className="form box" style={{ padding: 16, marginTop: 6 }} onSubmit={submit}>
-      <h2 style={{ margin: 0, fontSize: 18 }}>Add your answer</h2>
+    <form className="form form-card" style={{ marginTop: 6 }} onSubmit={submit}>
+      <h2 style={{ margin: 0, fontSize: 20 }}>Found it? Help the next person</h2>
       {points.length > 0 && (
         <fieldset className="field">
           <legend>Tick what was true for you</legend>
@@ -264,7 +290,7 @@ function AnswerForm({ threadId, points, onDone }: { threadId: string; points: Po
       </div>
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn btn-dark" disabled={sending}>
-        {sending ? "Posting..." : "Post answer"}
+        {sending ? "Posting..." : "Post my answer"}
       </button>
     </form>
   );

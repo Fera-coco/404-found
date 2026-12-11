@@ -3,7 +3,8 @@ import Link from "next/link";
 import { supabase, type ThreadCard } from "@/lib/supabase";
 import ThreadList from "@/components/ThreadList";
 import ListSkeleton from "@/components/Skeleton";
-import { PlusIcon, SearchIcon } from "@/components/Icons";
+import { PlusIcon } from "@/components/Icons";
+import { AddressSearch } from "@/components/Hero";
 
 async function Results({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   const q = ((await searchParams).q ?? "").trim().slice(0, 100);
@@ -18,15 +19,22 @@ async function Results({ searchParams }: { searchParams: Promise<{ q?: string }>
 
   return (
     <>
-      <form action="/search" className="search" role="search" style={{ marginBottom: 16 }}>
-        <SearchIcon size={20} />
-        <label htmlFor="q" className="sr-only">Search</label>
-        <input id="q" name="q" defaultValue={q} placeholder="What are you trying to do?" autoComplete="off" />
-        <button type="submit">Find</button>
-      </form>
-      {q && <p className="meta" style={{ marginBottom: 10 }}>{threads.length ? `Found ${threads.length} for “${q}”` : `Nothing found for “${q}” yet`}</p>}
+      <AddressSearch defaultValue={q} autoType={false} />
+      <div style={{ height: 20 }} />
+      {q && threads.length > 0 && (
+        <p className="searching">
+          <span className="code-badge found">200</span> found {threads.length} for &ldquo;{q}&rdquo;
+        </p>
+      )}
+      {q && threads.length === 0 && (
+        <div className="empty">
+          <div className="code">4<span>0</span>4</div>
+          <strong>Nobody has asked &ldquo;{q}&rdquo; yet</strong>
+          Ask it, and the people who know will answer.
+        </div>
+      )}
       {threads.length > 0 && <ThreadList threads={threads} showSection />}
-      <div style={{ marginTop: 14 }}>
+      <div style={{ marginTop: 18 }}>
         <Link href={`/ask${q ? `?q=${encodeURIComponent(q)}` : ""}`} className="btn btn-ghost">
           <PlusIcon size={18} /> {threads.length ? "Not it? Ask your own question" : "Ask it and let people answer"}
         </Link>
@@ -39,7 +47,11 @@ export default function SearchPage({ searchParams }: { searchParams: Promise<{ q
   return (
     <>
       <div className="page-head">
+        <span className="crumb">
+          <Link href="/">404found</Link>/search
+        </span>
         <h1>Search</h1>
+        <p>Someone has probably been lost here before you.</p>
       </div>
       <Suspense fallback={<ListSkeleton />}>
         <Results searchParams={searchParams} />

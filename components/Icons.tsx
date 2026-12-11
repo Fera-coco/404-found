@@ -50,6 +50,13 @@ export const PlusIcon = ({ size }: P) => (
   <svg {...base(size)}><path d="M12 5v14M5 12h14" /></svg>
 );
 
+export const LockIcon = ({ size }: P) => (
+  <svg {...base(size)}><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+);
+export const ArrowIcon = ({ size }: P) => (
+  <svg {...base(size)}><path d="M7 17 17 7M9 7h8v8" /></svg>
+);
+
 export function SectionIcon({ id, size }: { id: SectionId; size?: number }) {
   if (id === "papers") return <PapersIcon size={size} />;
   if (id === "fares") return <FaresIcon size={size} />;

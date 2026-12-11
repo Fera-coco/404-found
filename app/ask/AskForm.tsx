@@ -78,7 +78,7 @@ export default function AskForm() {
       </div>
       {err && <p className="error" role="alert">{err}</p>}
       <button className="btn btn-dark" disabled={sending}>
-        {sending ? "Posting..." : "Post question"}
+        {sending ? "Sending report..." : "Send the lost report"}
       </button>
     </form>
   );
