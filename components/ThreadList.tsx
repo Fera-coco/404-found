@@ -26,7 +26,7 @@ export default function ThreadList({ threads }: { threads: ThreadCard[]; showSec
                   Section <b>{SECTIONS[t.section].name}</b>
                 </span>
                 <span>
-                  Where <b>{t.location}</b>
+                  {t.section === "dev" || t.section === "create" ? "Using" : "Where"} <b>{t.location}</b>
                 </span>
                 <span>
                   Answers <b>{t.answer_count}</b>

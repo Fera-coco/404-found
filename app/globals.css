@@ -158,7 +158,7 @@ main { padding-bottom: 110px; }
 .extra-link small { display: none; font-weight: 400; color: var(--muted); }
 .extra-link:hover { color: var(--p); }
 .tile-sm { width: 30px; height: 30px; border-radius: 50%; }
-.help-strip { list-style: none; margin: 0 -20px; padding: 4px 20px 12px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; }
+.help-strip { list-style: none; margin: 0 -20px; padding: 4px 20px 14px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; }
 .help-strip li { flex: none; width: 250px; scroll-snap-align: start; }
 .help-card { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 16px; border-radius: 20px; background: var(--card); border: 2px dashed var(--t3); color: var(--ink); }
 .help-card:hover { border-color: var(--p); color: var(--ink); }
@@ -349,7 +349,7 @@ fieldset { border: 0; margin: 0; padding: 0; }
   .extras { margin-top: 18px; }
   .extras-label { flex-basis: auto; margin-right: 6px; }
   .extra-link small { display: inline; }
-  .help-strip { margin: 0 -40px; padding: 4px 40px 12px; }
+  .help-strip { margin: 0 -40px; padding: 4px 40px 14px; scroll-padding-inline: 40px; }
   .help-strip li { width: 280px; }
   .cta { flex-direction: row; align-items: center; justify-content: space-between; padding: 32px 40px; border-radius: 28px; margin-top: 64px; }
   .cta strong { font-size: 30px; }
